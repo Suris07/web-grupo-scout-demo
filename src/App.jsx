@@ -16,6 +16,17 @@ function RutaPrivada({ children }) {
 }
 
 export default function App() {
+  const { cargando } = useAuth();
+
+  // Mientras se restaura la sesión de Supabase, no redirigimos a /ingresar.
+  if (cargando) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
+        Cargando…
+      </div>
+    );
+  }
+
   return (
     <Routes>
       <Route path="/" element={<Publica />} />

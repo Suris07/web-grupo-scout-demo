@@ -70,6 +70,7 @@ export const USUARIOS = [
   { id: 'u3', email: 'tesorero@gmail.com', password: 'demo123', nombre: 'Laura Fernández', roles: ['educador', 'tesorero'], rama: 'caminantes' },
   { id: 'u4', email: 'jefe.grupo@gmail.com', password: 'demo123', nombre: 'Martín Ríos', roles: ['jefe_grupo'], rama: null },
   { id: 'u5', email: 'admin@gmail.com', password: 'demo123', nombre: 'Admin General', roles: ['admin'], rama: null },
+  { id: 'u6', email: 'equipo.manada@gmail.com', password: 'demo123', nombre: 'Equipo Manada', roles: ['equipo_rama'], rama: 'manada' },
 ];
 
 // Proyectos (en la zona pública no se muestran nombres de JP, solo objetivo y avance)
@@ -90,6 +91,7 @@ export const ACCESOS_RAPIDOS = [
   { etiqueta: 'Familia · Lucas Pérez', detalle: 'DNI 45123456', tipo: 'dni', valor: '45123456' },
   { etiqueta: 'Educadora · Manada', detalle: 'educador.manada@gmail.com', tipo: 'email', valor: 'educador.manada@gmail.com' },
   { etiqueta: 'Jefe de Rama · Unidad', detalle: 'jefe.unidad@gmail.com', tipo: 'email', valor: 'jefe.unidad@gmail.com' },
+  { etiqueta: 'Equipo de Rama · Manada', detalle: 'equipo.manada@gmail.com', tipo: 'email', valor: 'equipo.manada@gmail.com' },
   { etiqueta: 'Educadora + Tesorera', detalle: 'tesorero@gmail.com', tipo: 'email', valor: 'tesorero@gmail.com' },
   { etiqueta: 'Jefe de Grupo', detalle: 'jefe.grupo@gmail.com', tipo: 'email', valor: 'jefe.grupo@gmail.com' },
   { etiqueta: 'Administrador', detalle: 'admin@gmail.com', tipo: 'email', valor: 'admin@gmail.com' },

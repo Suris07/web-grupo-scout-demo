@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { ArrowLeft, IdCard, Mail, KeyRound, Zap, User, Shield, Loader2 } from 'lucide-react';
+import { ArrowLeft, IdCard, Mail, KeyRound, Zap, User, Shield } from 'lucide-react';
 import { ACCESOS_RAPIDOS } from '../data/mockData.js';
 import { useAuth } from '../context/AuthContext.jsx';
-import { supabaseConfigurado } from '../lib/supabase.js';
 
 function Campo({ icono: Icono, ...props }) {
   return (
@@ -20,7 +19,7 @@ function Campo({ icono: Icono, ...props }) {
 }
 
 export default function Ingresar() {
-  const { user, loginDni, loginEmail } = useAuth();
+  const { user, modoPrueba, loginDni, loginEmail } = useAuth();
   const navigate = useNavigate();
   const [modo, setModo] = useState('dni');
   const [dni, setDni] = useState('');
@@ -31,7 +30,6 @@ export default function Ingresar() {
 
   if (user) return <Navigate to="/panel" replace />;
 
-  // Espera el resultado del login (Supabase o modo de prueba) y navega si fue correcto.
   const procesar = async (intento) => {
     setError('');
     setEnviando(true);
@@ -67,10 +65,16 @@ export default function Ingresar() {
           <ArrowLeft size={16} /> Volver a la página pública
         </Link>
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className={`grid gap-6 ${modoPrueba ? 'lg:grid-cols-2' : 'mx-auto max-w-md'}`}>
           <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
             <h1 className="text-2xl font-extrabold">Ingresar / Mi Cuenta</h1>
             <p className="mt-1 text-sm text-slate-500">Elegí cómo querés ingresar.</p>
+
+            {modoPrueba && (
+              <p className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-xs text-amber-800">
+                Modo prueba: Supabase no está configurado. Los datos son de ejemplo.
+              </p>
+            )}
 
             <div className="mt-5 flex gap-2 rounded-2xl bg-slate-100 p-1">
               <button type="button" className={claseTab(modo === 'dni')} onClick={() => cambiarModo('dni')}>
@@ -97,7 +101,7 @@ export default function Ingresar() {
                   <Campo
                     icono={Mail}
                     type="email"
-                    autoComplete="email"
+                    autoComplete="username"
                     placeholder="correo@gmail.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -120,15 +124,9 @@ export default function Ingresar() {
               <button
                 type="submit"
                 disabled={enviando}
-                className="w-full rounded-xl bg-emerald-600 py-3 font-semibold text-white shadow hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="w-full rounded-xl bg-emerald-600 py-3 font-semibold text-white shadow hover:bg-emerald-700 disabled:opacity-60"
               >
-                {enviando ? (
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <Loader2 className="animate-spin" size={16} /> Ingresando…
-                  </span>
-                ) : (
-                  'Ingresar'
-                )}
+                {enviando ? 'Ingresando…' : 'Ingresar'}
               </button>
             </form>
 
@@ -137,31 +135,29 @@ export default function Ingresar() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
-            <h2 className="flex items-center gap-2 text-lg font-bold"><Zap className="text-amber-500" /> Acceso rápido</h2>
-            <p className="mt-1 text-sm text-slate-500">
-              {supabaseConfigurado
-                ? 'Entrá con un clic usando las cuentas reales del equipo (contraseña de prueba: demo123, si no la cambiaste).'
-                : 'Probá cada rol con un clic. Modo de prueba: contraseña del staff demo123.'}
-            </p>
-            <div className="mt-5 grid gap-3">
-              {ACCESOS_RAPIDOS.map((a) => (
-                <button
-                  key={a.etiqueta}
-                  type="button"
-                  disabled={enviando}
-                  onClick={() => accesoRapido(a)}
-                  className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left transition hover:border-emerald-400 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {a.tipo === 'dni' ? <User className="shrink-0 text-sky-600" /> : <Shield className="shrink-0 text-emerald-600" />}
-                  <span className="min-w-0">
-                    <span className="block truncate font-semibold">{a.etiqueta}</span>
-                    <span className="block truncate text-xs text-slate-500">{a.detalle}</span>
-                  </span>
-                </button>
-              ))}
+          {modoPrueba && (
+            <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-8">
+              <h2 className="flex items-center gap-2 text-lg font-bold"><Zap className="text-amber-500" /> Acceso rápido de prueba</h2>
+              <p className="mt-1 text-sm text-slate-500">Probá cada rol con un clic. Contraseña de prueba del staff: demo123</p>
+              <div className="mt-5 grid gap-3">
+                {ACCESOS_RAPIDOS.map((a) => (
+                  <button
+                    key={a.etiqueta}
+                    type="button"
+                    disabled={enviando}
+                    onClick={() => accesoRapido(a)}
+                    className="flex items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-left transition hover:border-emerald-400 hover:bg-emerald-50 disabled:opacity-60"
+                  >
+                    {a.tipo === 'dni' ? <User className="shrink-0 text-sky-600" /> : <Shield className="shrink-0 text-emerald-600" />}
+                    <span className="min-w-0">
+                      <span className="block truncate font-semibold">{a.etiqueta}</span>
+                      <span className="block truncate text-xs text-slate-500">{a.detalle}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
